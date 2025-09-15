@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agendamento | Coletivo Pindorama</title>
+<meta name="description" content="Página de marcação de consultas do Coletivo Pindorama." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Paleta inspirada na sua logo */
+    --sand:#f5efe4;       /* fundo areia */
+    --sand-2:#efe6d7;
+    --saffron:#d9862a;    /* laranja/açafrão */
+    --terracotta:#b85e2e; /* terracota */
+    --olive:#6b7f3a;      /* verde-oliva médio */
+    --olive-dark:#516327; /* verde-oliva escuro */
+
+    --card:#ffffff;
+    --border:#e2d7c6;
+    --text:#2b231a;
+    --muted:#6d6a63;
+    --danger:#9a4f10;
+    --ring: 0 0 0 .15rem color-mix(in oklab, var(--olive) 45%, transparent);
+    --radius:16px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(1200px 800px at 110% -10%, color-mix(in oklab, var(--saffron) 16%, transparent), transparent 60%),
+      radial-gradient(900px 700px at -10% -20%, color-mix(in oklab, var(--olive) 12%, transparent), transparent 55%),
+      linear-gradient(180deg, var(--sand), var(--sand-2));
+    color:var(--text);
+    line-height:1.5;
+  }
+
+  header{max-width:980px;margin:28px auto 8px;padding:0 20px;text-align:center}
+  .brandmark{
+    margin:0 auto 8px; width:140px; height:auto; display:block;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.08));
+  }
+  header h1{font-weight:800;letter-spacing:.2px;margin:.3rem 0 0}
+  header p{color:var(--muted);margin:.35rem 0 0}
+
+  .wrap{
+    max-width:980px;margin:0 auto 72px;padding:0 20px;display:grid;gap:20px;
+    grid-template-columns: 1.2fr .8fr; align-items:start;
+  }
+  @media (max-width: 880px){ .wrap{grid-template-columns:1fr} }
+  .card{
+    background: var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    padding:20px;
+  }
+  .card h2{margin:.2rem 0 1rem;font-size:1.15rem}
+  .sticky{ position: sticky; top: 20px; }
+
+  form{display:grid;gap:14px}
+  .row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  @media (max-width:700px){.row{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  .help{font-size:.86rem;color:var(--muted);margin-top:6px}
+
+  /* ---------- CAMPOS DE FORMULÁRIO (escopados por tipo) ---------- */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="time"],
+  input[type="number"],
+  select,
+  textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--text);
+    outline:none;
+    transition:.2s border-color, .2s box-shadow;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  input[type="date"]:focus,
+  input[type="time"]:focus,
+  input[type="number"]:focus,
+  select:focus,
+  textarea:focus{border-color:var(--olive); box-shadow:var(--ring)}
+  textarea{min-height:96px;resize:vertical}
+
+  /* ---------- PILLS PADRONIZADAS ---------- */
+  .inline{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .choices{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:12px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:10px;
+    width:100%; height:48px; padding:0 14px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:#fff; cursor:pointer; user-select:none;
+    overflow:visible; /* garante texto visível */
+  }
+  /* checkbox/radio NÃO devem ocupar 100% da largura */
+  .pill input[type="checkbox"],
+  .pill input[type="radio"]{
+    width:auto; height:auto; margin:0; flex:0 0 auto;
+    accent-color:var(--olive);
+  }
+  .pill span{
+    flex:1 1 auto; min-width:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .pill:has(input:checked){
+    border-color: color-mix(in oklab, var(--olive) 60%, var(--border));
+    background: color-mix(in oklab, #fff 90%, var(--olive) 10%);
+  }
+
+  .price{font-size:1.25rem;font-weight:800;margin:2px 0 0}
+  .muted{color:var(--muted)}
+  .badge{
+    display:inline-block;font-size:.78rem;font-weight:700;color:#2a2a20;
+    background:color-mix(in oklab, var(--saffron) 30%, white 70%);
+    padding:6px 10px;border-radius:999px;margin-left:8px
+  }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+    padding:12px 16px;border-radius:12px;border:1px solid color-mix(in oklab, var(--olive) 55%, var(--olive-dark) 45%);
+    background:linear-gradient(180deg,var(--olive), color-mix(in oklab, var(--saffron) 60%, var(--olive) 40%));
+    color:#fff;font-weight:800;cursor:pointer;text-decoration:none;width:100%;
+  }
+  .btn:focus{outline:none;box-shadow:var(--ring)}
+
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .summary{display:grid;gap:10px}
+  .list{padding-left:18px;margin:0}
+  .list li{margin:.25rem 0}
+  footer{max-width:980px;margin:24px auto;padding:0 20px;color:var(--muted);font-size:.9rem;text-align:center}
+  .alert{color:var(--danger);font-size:.92rem;margin-top:6px}
+  .disclaimer{font-size:.85rem;color:var(--muted);margin-top:8px}
+  .actions{margin-top:8px}
+</style>
+</head>
+<body>
+  <header>
+    <img class="brandmark" src="logo-pindorama.png"  alt="Coletivo Pindorama — marca" />
+    <h1>Agende sua sessão no Coletivo Pindorama <span class="badge">beta</span></h1>
+    <p>Escolha uma ou mais práticas, defina o pacote e gere a mensagem para WhatsApp.</p>
+  </header>
+
+  <main class="wrap" role="main">
+    <!-- Coluna Esquerda: Formulário -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Dados do agendamento</h2>
+      <form id="form-agenda" novalidate>
+        <div class="row">
+          <div>
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" autocomplete="name" placeholder="Seu nome" />
+            <div class="help">Como você gostaria de ser chamado(a).</div>
+          </div>
+          <div>
+            <label for="telefone">Telefone (WhatsApp)</label>
+            <input id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(DDD) 9XXXX-XXXX" pattern="^(\(?\d{2}\)?\s?)?9?\d{4}\-?\d{4}$" />
+            <div class="help">Opcional, mas ajuda a confirmarmos seu horário.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
+          </div>
+
+          <!-- Pacote (uma opção) -->
+          <div>
+            <label>Pacote</label>
+            <div class="inline" role="radiogroup" aria-label="Pacote">
+              <label class="pill"><input type="radio" name="pacote" value="avulso" checked><span>Avulso</span></label>
+              <label class="pill"><input type="radio" name="pacote" value="p4"><span>Pacote 4 sessões</span></label>
+              <label class="pill"><input type="radio" name="pacote" value="p10"><span>Pacote 10 sessões</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Práticas (MÚLTIPLA SELEÇÃO, pills padronizadas) -->
+        <div class="stack">
+          <label>Práticas (escolha uma ou mais)</label>
+          <div id="servicos" class="choices"></div>
+          <div id="alert-combo" class="alert" hidden>Incluiu <b>Combos Terapêuticos</b> — valores ficam sob consulta.</div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" />
+            <div class="help">Atendimentos de segunda a sábado.</div>
+          </div>
+          <div>
+            <label for="hora">Hora</label>
+            <input id="hora" name="hora" type="time" step="900" min="09:00" max="20:00" />
+            <div class="help">Escolha um horário entre 09:00 e 20:00.</div>
+          </div>
+        </div>
+
+        <div>
+          <label for="obs">Observações</label>
+          <textarea id="obs" name="obs" placeholder="Ex.: preferências, condições de saúde, dúvidas…"></textarea>
+        </div>
+
+        <!-- SOMENTE O BOTÃO DE WHATSAPP -->
+        <div class="actions">
+          <button class="btn" type="button" id="btn-whats">Gerar mensagem para WhatsApp</button>
+          <p class="disclaimer">O botão abre o WhatsApp com uma mensagem pronta contendo seus dados. Você poderá revisar antes de enviar.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Coluna Direita: Resumo + Tabela (STICKY) -->
+    <aside class="card sticky" aria-labelledby="resumo-title">
+      <h2 id="resumo-title">Resumo</h2>
+      <div class="summary">
+        <div><span class="muted">Prática(s):</span> <span id="s-resumo">—</span></div>
+        <div><span class="muted">Duração total:</span> <span id="s-duracao">—</span></div>
+        <div><span class="muted">Pacote:</span> <span id="s-pacote">Avulso</span></div>
+        <div><span class="muted">Valor total:</span> <span class="price" id="s-preco">—</span></div>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+      <h2>Tabela de práticas</h2>
+      <ul class="list muted" id="tabela"></ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Coletivo Pindorama — Valores sujeitos a confirmação. O contato final é feito pelo WhatsApp.</p>
+  </footer>
+
+<script>
+/** Tabela oficial (duração + valores em R$) */
+const TABELA = {
+  "Massagem Ayurvédica":       { duracao: 90,  avulso: 200, p4: 720,  p10: 1600 },
+  "Massoterapia (diversas Técnicas)": { duracao: 60,  avulso: 150, p4: 540,  p10: 1200 },
+  "Acupuntura":                { duracao: 60,  avulso: 150, p4: 540,  p10: 1200 },
+  "Massagem Relaxante com pedras quentes": { duracao: 60,  avulso: 120, p4: 430,  p10: 960  },
+  "Manipulação Vertebral":     { duracao: 60,  avulso: 120, p4: 430,  p10: 960  },
+  "Quick Massage / Liberação Miofascial": { duracao: 30,  avulso: 100, p4: 360,  p10: 800  },
+  "Reflexologia Podal":        { duracao: 45,  avulso: 80,  p4: 280,  p10: 640  },
+  "Ventosaterapia":            { duracao: 45,  avulso: 80,  p4: 280,  p10: 640  },
+  "Moxabustão":                { duracao: 40,  avulso: 70,  p4: 250,  p10: 560  },
+  "Auriculoterapia":           { duracao: 30,  avulso: 70,  p4: 250,  p10: 560  },
+  "Reiki":                     { duracao: 40,  avulso: 60,  p4: 220,  p10: 480  },
+  "Arteterapia":               { duracao: 60,  avulso: 120, p4: 430,  p10: 960  },
+  "Combos Terapêuticos (personalizado)": { duracao: null, avulso: null, p4: null, p10: null }
+};
+
+const PHONE_WHATS = "5581992579809"; // +55 81 99257-9809
+const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+
+const radiosPacote = $$('input[name="pacote"]');
+const sResumo = $('#s-resumo');
+const sDuracao = $('#s-duracao');
+const sPacote = $('#s-pacote');
+const sPreco = $('#s-preco');
+const tabelaList = $('#tabela');
+const alertCombo = $('#alert-combo');
+const servicosWrap = $('#servicos');
+
+/** Renderiza as opções de práticas como CHECKBOX pills padronizadas */
+function renderServicos(){
+  const frag = document.createDocumentFragment();
+  Object.keys(TABELA).forEach(nome => {
+    const label = document.createElement('label');
+    label.className = 'pill';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = 'servicos';
+    input.value = nome;
+    const span = document.createElement('span');
+    span.textContent = nome;  // texto visível
+    label.appendChild(input);
+    label.appendChild(span);
+    frag.appendChild(label);
+  });
+  servicosWrap.appendChild(frag);
+}
+
+/** Preenche lista lateral com a tabela completa */
+function renderTabela(){
+  const items = Object.entries(TABELA)
+    .filter(([nome]) => !nome.startsWith('Combos'))
+    .map(([nome, d]) => {
+      return `<li><strong>${nome}</strong> — ${d.duracao} min · Avulso ${brl.format(d.avulso)} · P4 ${brl.format(d.p4)} · P10 ${brl.format(d.p10)}</li>`;
+    })
+    .join('');
+  tabelaList.innerHTML = items + `<li><strong>Combos Terapêuticos (personalizado)</strong> — valores sob consulta</li>`;
+}
+
+/** Atualiza resumo e preço quando trocar práticas/pacote */
+function updateResumo(){
+  const selecionados = $$('input[name="servicos"]:checked').map(i => i.value);
+  const pacote = radiosPacote.find(r=>r.checked)?.value || 'avulso';
+
+  sPacote.textContent = pacoteLabel(pacote);
+
+  if(selecionados.length === 0){
+    sResumo.textContent = '—';
+    sDuracao.textContent = '—';
+    sPreco.textContent = '—';
+    alertCombo.hidden = true;
+    return;
+  }
+
+  sResumo.textContent = selecionados.join(', ');
+
+  const temCombo = selecionados.some(n => n.startsWith('Combos'));
+  if(temCombo){
+    alertCombo.hidden = false;
+    sDuracao.textContent = '—';
+    sPreco.textContent = 'Sob consulta';
+    return;
+  } else {
+    alertCombo.hidden = true;
+  }
+
+  const totalMin = selecionados.reduce((acc, nome) => acc + (TABELA[nome]?.duracao || 0), 0);
+  const totalPreco = selecionados.reduce((acc, nome) => acc + (TABELA[nome]?.[pacote] || 0), 0);
+
+  sDuracao.textContent = `${totalMin} min`;
+  sPreco.textContent = brl.format(totalPreco);
+}
+
+function pacoteLabel(key){
+  return key === 'avulso' ? 'Avulso' : (key === 'p4' ? 'Pacote 4 sessões' : 'Pacote 10 sessões');
+}
+
+/** Define data mínima = hoje (usa a data local do dispositivo) */
+function setMinDateToday(){
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth()+1).padStart(2,'0');
+  const dd = String(now.getDate()).padStart(2,'0');
+  $('#data').min = `${yyyy}-${mm}-${dd}`;
+}
+
+/** Gera mensagem e abre WhatsApp */
+function gerarWhatsapp(){
+  const nome = $('#nome').value || 'Olá';
+  const selecionados = $$('input[name="servicos"]:checked').map(i => i.value);
+  const pacote = pacoteLabel(($('input[name="pacote"]:checked')||{}).value || 'avulso');
+  const data = $('#data').value || 'data a combinar';
+  const hora = $('#hora').value || 'horário a combinar';
+  const preco = $('#s-preco').textContent || 'Sob consulta';
+  const duracao = $('#s-duracao').textContent || '—';
+  const obs = $('#obs').value || '—';
+
+  const lista = selecionados.length ? selecionados.map(s => `- ${s}`).join('\n') : '- Prática(s) a definir';
+
+  const msg = `${nome} gostaria de agendar:
+${lista}
+Pacote: ${pacote}
+Quando: ${data} às ${hora}
+Duração total: ${duracao}
+Valor indicado: ${preco}
+
+Observações: ${obs}
+`;
+
+  const url = `https://wa.me/${PHONE_WHATS}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderServicos();
+  renderTabela();
+  setMinDateToday();
+  updateResumo();
+
+  servicosWrap.addEventListener('change', updateResumo);
+  $$('input[name="pacote"]').forEach(r => r.addEventListener('change', updateResumo));
+  $('#btn-whats').addEventListener('click', gerarWhatsapp);
+});
+</script>
+</body>
+</html>
+
